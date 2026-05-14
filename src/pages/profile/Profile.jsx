@@ -40,7 +40,7 @@ const Profile = () => {
       setLoading(false);
     };
     fetchData();
-  }, [userId]);
+  }, [userId, currentUser?._id]);
 
   const handleFollow = async () => {
     try {

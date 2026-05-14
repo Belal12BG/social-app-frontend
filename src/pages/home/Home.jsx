@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 import Share from "../../components/share/Share";
 import Posts from "../../components/posts/Posts";
 
 const Home = () => {
-  const { darkMode } = useSelector((state) => state.theme);
+  // const { darkMode } = useSelector((state) => state.theme);
   const [newPost, setNewPost] = useState(null);
 
   return (
