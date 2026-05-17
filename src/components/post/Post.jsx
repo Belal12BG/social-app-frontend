@@ -16,7 +16,7 @@ const Post = ({ post, onDelete }) => {
   const isOwner = post.userId?._id === currentUser?._id;
 
   const profilePic = post.userId?.profilePic
-    ? `https://social-app-backend-production-0156.up.railway.app/uploads/${post.userId.profilePic}`
+    ? post.userId.profilePic
     : `https://ui-avatars.com/api/?name=${post.userId?.name}&background=0d6efd&color=fff`;
 
   const handleLike = async () => {
@@ -43,7 +43,6 @@ const Post = ({ post, onDelete }) => {
       className={`card border-0 shadow-sm mb-3 ${darkMode ? "bg-dark text-white" : ""}`}
     >
       <div className="card-body">
-        {/* Header */}
         <div className="d-flex justify-content-between align-items-center mb-3">
           <Link
             to={`/profile/${post.userId?._id}`}
@@ -92,7 +91,6 @@ const Post = ({ post, onDelete }) => {
           )}
         </div>
 
-        {/* Content */}
         {post.desc && (
           <p className="mb-2" style={{ fontSize: 15 }}>
             {post.desc}
@@ -100,14 +98,13 @@ const Post = ({ post, onDelete }) => {
         )}
         {post.img && (
           <img
-            src={`https://social-app-backend-production-0156.up.railway.app/uploads/${post.img}`}
+            src={post.img}
             alt=""
             className="w-100 rounded mb-2"
             style={{ maxHeight: 500, objectFit: "cover" }}
           />
         )}
 
-        {/* Actions */}
         <div
           className={`d-flex gap-3 pt-2 border-top ${darkMode ? "border-secondary" : ""}`}
         >

@@ -11,7 +11,7 @@ const Share = ({ onPostCreated }) => {
   const [loading, setLoading] = useState(false);
 
   const profilePic = currentUser?.profilePic
-    ? `https://social-app-backend-production-0156.up.railway.app/uploads/${currentUser.profilePic}`
+    ? currentUser.profilePic
     : `https://ui-avatars.com/api/?name=${currentUser?.name}&background=0d6efd&color=fff`;
 
   const handleFile = (e) => {
@@ -31,7 +31,7 @@ const Share = ({ onPostCreated }) => {
         const formData = new FormData();
         formData.append("file", file);
         const uploadRes = await axiosInstance.post("/upload", formData);
-        imgUrl = uploadRes.data.filename;
+        imgUrl = uploadRes.data.url;
       }
       const res = await axiosInstance.post("/posts", { desc, img: imgUrl });
       onPostCreated(res.data);
